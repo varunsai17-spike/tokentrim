@@ -1,12 +1,11 @@
 import { Suspense } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import Link from 'next/link';
-import { OptimizationReport } from '@/lib/types';
 
 async function ReportContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
-  let report: OptimizationReport | null = null;
+  let report: Record<string, any> | null = null;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -19,7 +18,7 @@ async function ReportContent({ params }: { params: Promise<{ id: string }> }) {
       .single();
 
     if (data?.report_json) {
-      report = data.report_json as OptimizationReport;
+      report = data.report_json as Record<string, any>;
     }
   }
 
@@ -54,19 +53,28 @@ async function ReportContent({ params }: { params: Promise<{ id: string }> }) {
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5">
             <p className="text-xs text-zinc-400">Current Monthly Spend</p>
             <p className="text-2xl font-bold mt-1">
-              ${report.totalCurrentCost.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+              $
+              {Number(
+                report.totalCurrentCost ?? report.currentCost ?? report.baselineCost ?? 0
+              ).toLocaleString(undefined, { maximumFractionDigits: 2 })}
             </p>
           </div>
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5">
             <p className="text-xs text-zinc-400">Optimized Monthly Spend</p>
             <p className="text-2xl font-bold text-emerald-400 mt-1">
-              ${report.totalOptimizedCost.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+              $
+              {Number(
+                report.totalOptimizedCost ?? report.optimizedCost ?? report.finalCost ?? 0
+              ).toLocaleString(undefined, { maximumFractionDigits: 2 })}
             </p>
           </div>
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5">
             <p className="text-xs text-zinc-400">Monthly Savings</p>
             <p className="text-2xl font-bold text-cyan-400 mt-1">
-              ${report.totalSavings.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+              $
+              {Number(
+                report.totalSavings ?? report.savings ?? report.monthlySavings ?? 0
+              ).toLocaleString(undefined, { maximumFractionDigits: 2 })}
             </p>
           </div>
         </div>
