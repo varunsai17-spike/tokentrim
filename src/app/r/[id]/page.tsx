@@ -3,8 +3,6 @@ import { createClient } from '@supabase/supabase-js';
 import Link from 'next/link';
 import { OptimizationReport } from '@/lib/types';
 
-export const instant = false;
-
 async function ReportContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
