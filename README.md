@@ -35,62 +35,89 @@ Compare **OpenAI, Anthropic, Google, Mistral, DeepSeek, and Groq** across model 
 * **CI/CD & Hosting:** GitHub Actions (`.github/workflows/`), Vercel
 
 ---
-
 ## Project Structure
 ```text
 tokentrim/
-├── .github/workflows/       # CI workflow
-├── public/                  # Static assets
+├── .github/workflows/          # CI workflow
+├── public/                     # Static assets
 ├── src/
 │   ├── app/
-│   │   ├── api/             # Intake & reports API routes (with rateLimiter.ts)
-│   │   ├── r/[id]/          # Shared report page + opengraph-image.tsx
-│   │   ├── globals.css      # Tailwind v4 import & custom animations
-│   │   ├── layout.tsx       # Root layout, metadata, Inter font
-│   │   └── page.tsx         # Main TokenTrim calculator & intake UI
-│   ├── components/          # Reusable UI components
-│   └── lib/                 # models.ts, costEngine.ts, rateLimiter.ts, types.ts
-├── tests/                   # Unit tests
-├── next.config.ts           # cacheComponents: false for Next.js 16 compatibility
-├── postcss.config.mjs       # @tailwindcss/postcss plugin config
-└── package.json
-Quick Start (Local Development)
-# 1. Clone and enter the project
-git clone [https://github.com/varunsai17-spike/tokentrim.git](https://github.com/varunsai17-spike/tokentrim.git)
-cd tokentrim
+│   │   ├── api/                # Intake & reports API routes (with rateLimiter.ts)
+│   │   ├── r/[id]/             # Shared report page + opengraph-image.tsx
+│   │   ├── globals.css         # Tailwind v4 import & custom animations
+│   │   ├── layout.tsx          # Root layout, metadata, Inter font
+│   │   └── page.tsx            # Main TokenTrim calculator & intake UI
+│   ├── components/             # Reusable UI components
+│   └── lib/                    # models.ts, costEngine.ts, rateLimiter.ts, types.ts
+├── tests/                      # Unit tests
+├── next.config.ts              # cacheComponents: false for Next.js 16 compatibility
+├── postcss.config.mjs          # @tailwindcss/postcss plugin config
+├── package.json
+├── README.md                   # Project overview & setup
+├── ARCHITECTURE.md             # System & component design
+├── DEVLOG.md                   # Development log & fixes
+├── BUILD_LOG.md                # Milestone build log
+├── RETRO.md                    # Project retrospective
+├── TESTS.md                    # Testing overview
+├── PRICING_SOURCES.md          # Official provider pricing references
+├── MODEL_TIERS.md              # Capability tier definitions
+├── PROMPTS.md                  # Optional AI intake prompt schema
+├── GTM.md                      # Go-to-market plan
+├── UNIT_ECONOMICS.md           # Operating costs & value model
+├── CUSTOMER_CONVERSATIONS.md   # User feedback tracker
+├── LANDING_COPY.md             # Landing page messaging
+└── METRICS.md                  # Product & technical metrics
 
-# 2. Install dependencies (Node.js 18+ and npm required)
-npm install
 
-# 3. Start local dev server
-npm run dev
-Open http://localhost:3000 in your browser.
-Optional Environment Variables (.env.local)
-To enable shareable /r/[id] report persistence with Supabase, create .env.local in the project root:
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
-(The calculator, cost engine, and .md export work locally without Supabase keys.)
-Production Build
-npm run build
-npm run start
-Deployment & Build Notes (Next.js 16 + Tailwind CSS v4)
-next.config.ts: Sets cacheComponents: false so dynamic /r/[id] routes and Open Graph images compile cleanly on Vercel under Next.js 16.5 and Turbopack.
-postcss.config.mjs: Enables @tailwindcss/postcss so Tailwind CSS v4 styles, glassmorphism cards, and custom animations compile during next build.
-src/app/r/[id]/page.tsx: Wraps async params in a React <Suspense> boundary and safely handles missing Supabase credentials so prerendering and TypeScript checks pass cleanly.
-Documentation (All 14 Root Files)
-README.md — Project overview and setup guide
-ARCHITECTURE.md — System and component design
-DEVLOG.md — Development log and deployment fixes
-BUILD_LOG.md — Milestone build log
-RETRO.md — Project retrospective
-TESTS.md — Testing overview
-PRICING_SOURCES.md — Official provider pricing references
-MODEL_TIERS.md — Capability tier definitions
-PROMPTS.md — Optional AI intake prompt schema
-GTM.md — Go-to-market plan
-UNIT_ECONOMICS.md — Operating costs and value model
-CUSTOMER_CONVERSATIONS.md — User feedback tracker
-LANDING_COPY.md — Landing page messaging
-METRICS.md — Product and technical metrics
-Author
-Built and maintained by Varun Sai V (github.com/varunsai17-spike).
+---
+
+## Quick Start (Local Development)
+
+1. **Clone and enter the project:** `git clone https://github.com/varunsai17-spike/tokentrim.git && cd tokentrim`
+2. **Install dependencies (Node.js 18+ and npm required):** `npm install`
+3. **Start local dev server:** `npm run dev`
+4. Open `http://localhost:3000` in your browser.
+
+---
+
+### Optional Environment Variables (`.env.local`)
+To enable shareable `/r/[id]` report persistence with Supabase, create `.env.local` in the project root:
+
+* `NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url`
+* `SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key`
+
+*(The calculator, cost engine, and `.md` export work locally without Supabase keys.)*
+
+### Production Build
+* `npm run build`
+* `npm run start`
+
+---
+
+## Deployment & Build Notes (Next.js 16 + Tailwind CSS v4)
+* **`next.config.ts`:** Sets `cacheComponents: false` so dynamic `/r/[id]` routes and Open Graph images compile cleanly on Vercel under Next.js 16.5 and Turbopack.
+* **`postcss.config.mjs`:** Enables `@tailwindcss/postcss` so Tailwind CSS v4 styles, glassmorphism cards, and custom animations compile during `next build`.
+* **`src/app/r/[id]/page.tsx`:** Wraps async `params` in a React `<Suspense>` boundary and safely handles missing Supabase credentials so prerendering and TypeScript checks pass cleanly.
+
+---
+
+## Documentation (All 14 Root Files)
+* [`README.md`](./README.md) — Project overview and setup guide
+* [`ARCHITECTURE.md`](./ARCHITECTURE.md) — System and component design
+* [`DEVLOG.md`](./DEVLOG.md) — Development log and deployment fixes
+* [`BUILD_LOG.md`](./BUILD_LOG.md) — Milestone build log
+* [`RETRO.md`](./RETRO.md) — Project retrospective
+* [`TESTS.md`](./TESTS.md) — Testing overview
+* [`PRICING_SOURCES.md`](./PRICING_SOURCES.md) — Official provider pricing references
+* [`MODEL_TIERS.md`](./MODEL_TIERS.md) — Capability tier definitions
+* [`PROMPTS.md`](./PROMPTS.md) — Optional AI intake prompt schema
+* [`GTM.md`](./GTM.md) — Go-to-market plan
+* [`UNIT_ECONOMICS.md`](./UNIT_ECONOMICS.md) — Operating costs and value model
+* [`CUSTOMER_CONVERSATIONS.md`](./CUSTOMER_CONVERSATIONS.md) — User feedback tracker
+* [`LANDING_COPY.md`](./LANDING_COPY.md) — Landing page messaging
+* [`METRICS.md`](./METRICS.md) — Product and technical metrics
+
+---
+
+## Author
+Built and maintained by **Varun Sai V** ([github.com/varunsai17-spike](https://github.com/varunsai17-spike)).
