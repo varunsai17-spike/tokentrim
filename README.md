@@ -35,6 +35,7 @@ Compare **OpenAI, Anthropic, Google, Mistral, DeepSeek, and Groq** across model 
 * **CI/CD & Hosting:** GitHub Actions (`.github/workflows/`), Vercel
 
 ---
+
 ## Project Structure
 ```text
 tokentrim/
@@ -67,7 +68,7 @@ tokentrim/
 ├── CUSTOMER_CONVERSATIONS.md   # User feedback tracker
 ├── LANDING_COPY.md             # Landing page messaging
 └── METRICS.md                  # Product & technical metrics
-
+```
 
 ---
 
