@@ -24,7 +24,6 @@ import {
   TaskType,
   QualityRequirement,
 } from '@/lib/types';
-
 const STORAGE_KEY = 'tokentrim_workloads_v1';
 
 const DEFAULT_LINES: WorkloadLine[] = [
